@@ -108,6 +108,15 @@ cp config/target_example.yaml config/local/target.yaml
 gedit config/local/target.yaml
 ```
 
+Sau khi nhập số đo, tạo file marker để in:
+
+```bash
+python3 scripts/make_target.py --target config/local/target.yaml \
+  --output output/print-target
+```
+
+In bốn file marker_1.svg đến marker_4.svg ở Actual size hoặc 100 phần trăm. Chọn khổ giấy đủ lớn, tắt Fit to page và dùng thước kiểm tra lại cạnh đen sau in. board_layout.svg cho vị trí lắp các marker và lỗ theo kích thước thật; có thể in khổ lớn hoặc dùng làm bản vẽ để gắn từng marker lên tấm cứng. Vòng đỏ là lỗ cần cắt xuyên. Mẫu in sẵn cho cảnh 11 ở examples/scene11/print-target.
+
 Nếu không có gedit, dùng Text Editor có sẵn hoặc nano. Tất cả số đo dưới đây tính bằng mét và phải đo trên bảng của bạn:
 
 | Tham số | Số cần đo |
