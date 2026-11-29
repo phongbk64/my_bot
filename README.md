@@ -8,7 +8,7 @@ git clone --branch fast-calib-ros2-jazzy --single-branch \
 cd FAST-Calib-ROS2-Jazzy
 ```
 
-Bản ROS 2 Jazzy cho Ubuntu 24.04. Hướng dẫn đầy đủ bằng tiếng Việt: [docs/HUONG_DAN_VI.md](docs/HUONG_DAN_VI.md).
+Bản ROS 2 Jazzy cho Ubuntu 24.04. [Kiểm chứng cài mới và demo](reports/VALIDATION.md) đã đạt trên GitHub Actions Ubuntu 24.04. Hướng dẫn đầy đủ bằng tiếng Việt: [docs/HUONG_DAN_VI.md](docs/HUONG_DAN_VI.md).
 
 ```bash
 bash scripts/install_ubuntu24.sh
