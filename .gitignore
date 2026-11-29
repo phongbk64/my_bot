@@ -1,0 +1,16 @@
+calib_data/*
+output/*
+build/*
+
+install/
+log/
+__pycache__/
+.venv-tools/
+*.bag
+*.bag.active
+*.part
+*.db3
+*.mcap
+!calib_data/.gitkeep
+!output/.gitkeep
+config/local/

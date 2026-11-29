@@ -1,0 +1,12 @@
+{
+  "platform": "Ubuntu 24.04 amd64",
+  "packages": {
+    "cmake": "3.28.3-1build7",
+    "g++": "4:13.2.0-7ubuntu1",
+    "libpcl-dev": "1.14.0+dfsg-1",
+    "libopencv-dev": "4.6.0+dfsg-13.1ubuntu1",
+    "ros-jazzy-rclcpp": "28.1.22-1noble.20260911.105434",
+    "ros-jazzy-rosbag2-cpp": "0.26.11-1noble.20260911.144538",
+    "ros-jazzy-rosidl-default-generators": "1.6.1-1noble.20260911.052510"
+  }
+}

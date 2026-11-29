@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -eo pipefail
+TASK_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+if [[ -f /opt/ros/jazzy/setup.bash ]]; then source /opt/ros/jazzy/setup.bash; fi
+if [[ -f "$TASK_ROOT/install/setup.bash" ]]; then source "$TASK_ROOT/install/setup.bash"; fi
+exec /usr/bin/python3 "$TASK_ROOT/scripts/calib_cli.py" "$@"

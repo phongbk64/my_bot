@@ -1,40 +1,60 @@
-cmake_minimum_required(VERSION 3.5)
-project(my_bot)
-
-# Default to C99
-if(NOT CMAKE_C_STANDARD)
-  set(CMAKE_C_STANDARD 99)
+cmake_minimum_required(VERSION 3.16)
+set(CMAKE_POLICY_DEFAULT_CMP0144 NEW)
+project(fast_calib LANGUAGES C CXX)
+if(POLICY CMP0144)
+  cmake_policy(SET CMP0144 NEW)
 endif()
 
-# Default to C++14
-if(NOT CMAKE_CXX_STANDARD)
-  set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
 endif()
 
-if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  add_compile_options(-Wall -Wextra -Wpedantic)
-endif()
-
-# find dependencies
 find_package(ament_cmake REQUIRED)
-# uncomment the following section in order to fill in
-# further dependencies manually.
-# find_package(<dependency> REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(pcl_conversions REQUIRED)
+find_package(rosbag2_cpp REQUIRED)
+find_package(rosbag2_storage REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(PCL 1.10 REQUIRED COMPONENTS common io filters features segmentation registration)
+find_package(OpenCV 4 REQUIRED COMPONENTS core imgproc imgcodecs calib3d aruco highgui)
 
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/CustomPoint.msg" "msg/CustomMsg.msg" DEPENDENCIES std_msgs)
+rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} rosidl_typesupport_cpp)
+
+foreach(target fast_calib_node multi_fast_calib)
+  if(target STREQUAL "fast_calib_node")
+    set(source src/main.cpp)
+  else()
+    set(source src/multi_scene.cpp)
+  endif()
+  add_executable(${target} ${source})
+  if(target STREQUAL "fast_calib_node")
+    set_target_properties(${target} PROPERTIES OUTPUT_NAME fast_calib)
+  endif()
+  target_include_directories(${target} PRIVATE include ${PCL_INCLUDE_DIRS} ${OpenCV_INCLUDE_DIRS})
+  target_compile_options(${target} PRIVATE ${PCL_DEFINITIONS})
+  ament_target_dependencies(${target} rclcpp sensor_msgs pcl_conversions rosbag2_cpp rosbag2_storage)
+  target_link_libraries(${target} ${PCL_LIBRARIES} ${OpenCV_LIBRARIES} "${cpp_typesupport_target}")
+  install(TARGETS ${target} DESTINATION lib/${PROJECT_NAME})
+endforeach()
+
+install(DIRECTORY launch config rviz_cfg DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/distance_filter_tool.py DESTINATION lib/${PROJECT_NAME})
+ament_export_dependencies(rosidl_default_runtime)
 if(BUILD_TESTING)
-  find_package(ament_lint_auto REQUIRED)
-  # the following line skips the linter which checks for copyrights
-  # uncomment the line when a copyright and license is not present in all source files
-  #set(ament_cmake_copyright_FOUND TRUE)
-  # the following line skips cpplint (only works in a git repo)
-  # uncomment the line when this package is not in a git repo
-  #set(ament_cmake_cpplint_FOUND TRUE)
-  ament_lint_auto_find_test_dependencies()
+  find_package(ament_cmake_gtest REQUIRED)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME test_multi_scene COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_multi_scene.py $<TARGET_FILE:multi_fast_calib>)
+  add_test(NAME test_cli COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_cli.py)
+  ament_add_gtest(test_bag_reader tests/test_bag_reader.cpp)
+  target_include_directories(test_bag_reader PRIVATE include src ${PCL_INCLUDE_DIRS} ${OpenCV_INCLUDE_DIRS})
+  ament_target_dependencies(test_bag_reader rclcpp sensor_msgs pcl_conversions rosbag2_cpp rosbag2_storage)
+  target_link_libraries(test_bag_reader ${PCL_LIBRARIES} ${OpenCV_LIBRARIES} "${cpp_typesupport_target}")
 endif()
-
-install(
-  DIRECTORY config description launch worlds
-  DESTINATION share/${PROJECT_NAME}
-)
-
 ament_package()
