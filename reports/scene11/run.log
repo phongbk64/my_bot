@@ -1,0 +1,17 @@
+[INFO] [1795957002.531127141] [rosbag2_storage]: Opened database '/home/phong/FAST-Calib/calib_data/11_ros2/11_ros2.db3' for READ_ONLY.
+[INFO] [1795957003.185239801] [fast_calib]: Loaded 13159968 points
+4 centers found. Iterating over 1 possible sets of candidates
+[INFO] [1795957003.407579986] [fast_calib]: Filtered cloud size: 752470
+[INFO] [1795957003.454812969] [fast_calib]: Filtered cloud size: 206560
+[INFO] [1795957003.484765021] [fast_calib]: Plane cloud size: 152137
+[INFO] [1795957006.590574360] [fast_calib]: Extracted 5433 edge points.
+[INFO] [1795957006.605125283] [fast_calib]: Number of edge clusters: 4
+[1m[32m[Record] Saved four pairs of circular hole centers to [1m[37m/home/phong/FAST-Calib/output/scene11-final/circle_center_record.txt[0m
+[1m[33m[Result] RMSE: [1m[31m0.0015 m[0m
+[1m[33m[Result] Single-scene calibration: extrinsic parameters T_cam_lidar = [0m
+[1m[36m-0.029028 -0.999567  0.004722 -0.004001
+ 0.007385 -0.004938 -0.999961 -0.065187
+ 0.999552 -0.028992  0.007525 -0.054681
+ 0.000000  0.000000  0.000000  1.000000[0m
+[1m[33m[Result] Single-scene calibration results saved to [1m[37m/home/phong/FAST-Calib/output/scene11-final/single_calib_result.txt[0m
+[1m[33m[Result] Saved colored point cloud to: [1m[37m/home/phong/FAST-Calib/output/scene11-final/colored_cloud.pcd[0m

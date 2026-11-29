@@ -1,0 +1,28 @@
+/**:
+  ros__parameters:
+    fx: 522.123514287681
+    fy: 522.275153384482
+    cx: 773.466430504725
+    cy: 534.053165700174
+    k1: 0.00324949759262203
+    k2: -0.0171040538369167
+    p1: 0.000669657443377146
+    p2: -0.000350205468789575
+    k3: 0.0
+    marker_size: 0.16
+    delta_width_qr_center: 0.55
+    delta_height_qr_center: 0.35
+    delta_width_circles: 0.5
+    delta_height_circles: 0.4
+    circle_radius: 0.12
+    x_min: 1.5
+    x_max: 3.5
+    y_min: -1.5
+    y_max: 1.5
+    z_min: -1.0
+    z_max: 1.5
+    image_path: calib_data/11.png
+    bag_path: calib_data/11_ros2
+    lidar_topic: /livox/lidar
+    output_path: output/scene11-final
+    publish_debug: false

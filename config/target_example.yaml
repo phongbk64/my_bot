@@ -1,0 +1,9 @@
+# EXAMPLE TARGET ONLY. Measure your own board before using these values.
+# Units: metres. marker_size is the outer side of the black ArUco square,
+# including its black border, excluding the white margin.
+marker_size: 0.20
+delta_width_qr_center: 0.55  # HALF the horizontal distance between marker centres
+delta_height_qr_center: 0.35  # HALF the vertical distance between marker centres
+delta_width_circles: 0.50  # FULL horizontal distance between hole centres
+delta_height_circles: 0.40  # FULL vertical distance between hole centres
+circle_radius: 0.12  # Radius, NOT diameter

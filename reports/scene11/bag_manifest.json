@@ -1,0 +1,35 @@
+{
+  "source_filename": "11.bag",
+  "bytes": 528647639,
+  "start_ns": 1741008459821384343,
+  "end_ns": 1741008525670121253,
+  "message_count": 15158,
+  "connections": [
+    {
+      "topic": "/livox/imu",
+      "type": "sensor_msgs/msg/Imu",
+      "count": 13171
+    },
+    {
+      "topic": "/left_camera/image/compressed/parameter_descriptions",
+      "type": "dynamic_reconfigure/msg/ConfigDescription",
+      "count": 1
+    },
+    {
+      "topic": "/livox/lidar",
+      "type": "sensor_msgs/msg/PointCloud2",
+      "count": 658
+    },
+    {
+      "topic": "/left_camera/image/exp_info",
+      "type": "mvs_ros_pkg/msg/CameraControlMsg",
+      "count": 664
+    },
+    {
+      "topic": "/left_camera/image/compressed",
+      "type": "sensor_msgs/msg/CompressedImage",
+      "count": 664
+    }
+  ],
+  "sha256": "1479a81231c8884aaa83e1bee70e2f4020abafa2744d787a1838be1a5c6849b5"
+}

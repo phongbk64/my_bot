@@ -1,0 +1,68 @@
+{
+  "convention": "p_camera = Rcl @ p_lidar + Pcl; metres",
+  "result_file": "/home/phong/FAST-Calib/output/scene11-final/single_calib_result.txt",
+  "reference_file": "/home/phong/FAST-Calib/calib_data/camera_pinhole.yaml",
+  "estimated_Rcl": [
+    [
+      -0.029028,
+      -0.999567,
+      0.004722
+    ],
+    [
+      0.007385,
+      -0.004938,
+      -0.999961
+    ],
+    [
+      0.999552,
+      -0.028992,
+      0.007525
+    ]
+  ],
+  "reference_Rcl": [
+    [
+      -0.0268174,
+      -0.9996167,
+      0.0068816
+    ],
+    [
+      0.003149,
+      -0.0069686,
+      -0.9999707
+    ],
+    [
+      0.9996354,
+      -0.0267949,
+      0.0033346
+    ]
+  ],
+  "estimated_Pcl_m": [
+    -0.004001,
+    -0.065187,
+    -0.054681
+  ],
+  "reference_Pcl_m": [
+    0.05244840203766792,
+    -0.0016383851096402353,
+    -0.0357066285147611
+  ],
+  "rotation_difference_deg": 0.2977561265714496,
+  "translation_difference_m": 0.0870918378388777,
+  "translation_delta_m": [
+    -0.05644940203766792,
+    -0.06354861489035976,
+    -0.0189743714852389
+  ],
+  "thresholds": {
+    "rotation_deg": 1.0,
+    "translation_m": 0.02
+  },
+  "within_thresholds": false,
+  "interpretation": "Thresholds are user acceptance limits, not a universal accuracy guarantee.",
+  "fit_metrics": {
+    "center_rmse_m": 0.00148372724637,
+    "input_points": 13159968,
+    "camera_centers": 4,
+    "lidar_centers": 4
+  }
+}

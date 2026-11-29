@@ -1,0 +1,30 @@
+name: Ubuntu 24.04 clean install and calibration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install-build-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ubuntu and ROS dependencies
+        run: bash scripts/install_ubuntu24.sh
+      - name: Build and run regression checks
+        run: bash scripts/build.sh
+      - name: Check environment and full synthetic calibration
+        run: |
+          ./calib doctor
+          ./calib demo --output output/ci-demo
+      - name: Keep test and calibration reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calibration-checks
+          path: |
+            log/
+            build/fast_calib/test_results/
+            output/ci-demo/

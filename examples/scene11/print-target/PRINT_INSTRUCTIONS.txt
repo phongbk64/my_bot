@@ -1,0 +1,8 @@
+Print marker_1.svg through marker_4.svg at ACTUAL SIZE / 100 percent.
+Black marker edge must measure 160 mm after printing. Disable Fit to page.
+SVG paper size per marker is 200 x 205 mm; use paper large enough.
+Board outer layout: 1300 x 900 mm. Full-board SVG may need a plotter.
+Or attach the four individual markers to a rigid flat board at the measured centre positions.
+Red circles are real through holes, not printed graphics.
+Front view IDs: upper left 1, upper right 2, lower left 3, lower right 4.
+Confirm every physical dimension against your target YAML before recording.
